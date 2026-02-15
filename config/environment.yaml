@@ -1,0 +1,38 @@
+# GridWorld Environment Configuration
+# ====================================
+# Customize these parameters to modify the environment behavior.
+
+environment:
+  # Environment ID for gymnasium.register / gymnasium.make
+  id: "custom/GridWorld-v0"
+
+  # Grid dimensions (NxN square grid)
+  size: 5
+
+  # Maximum steps before the episode is truncated.
+  # Set to null to allow unlimited steps (not recommended).
+  max_episode_steps: 300
+
+  # Render mode: null, "human", or "rgb_array"
+  render_mode: null
+
+# Validation settings
+validation:
+  # Number of random steps to run during validation
+  n_steps: 200
+
+  # Skip render checks (useful in headless environments)
+  skip_render_check: true
+
+# Wrapper configuration
+wrappers:
+  # Apply FlattenObservation to convert Dict obs to a flat array
+  flatten_observation: false
+
+  # Apply TimeLimit wrapper (overrides max_episode_steps above)
+  time_limit:
+    enabled: false
+    max_episode_steps: 300
+
+  # Apply NormalizeObservation (running mean/std normalization)
+  normalize_observation: false
